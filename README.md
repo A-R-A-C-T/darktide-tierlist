@@ -12,6 +12,6 @@ Enable Issues and GitHub Actions, then publish the main branch root with GitHub 
 
 ## Artwork and credits
 
-Mission briefings, artwork and in-game thumbnails from *Warhammer 40,000: Darktide* are credited to [Fatshark](https://www.playdarktide.com/). Images sourced from [OtwakO’s Darktide mission board](https://github.com/OtwakO/darktide-mission/tree/238a661219543479c1be87af58b671e31ff1c326/assets/maps).
+Mission briefings, artwork and in-game thumbnails from *Warhammer 40,000: Darktide* are credited to [Fatshark](https://www.playdarktide.com/). Each card uses the original full-size mission texture from the game, without the mission board overlay.
 
 The MIT license covers the original project code. Game artwork, names and trademarks belong to their respective owners. This is an unofficial fan project.
