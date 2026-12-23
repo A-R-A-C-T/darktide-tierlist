@@ -1,0 +1,175 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Tertium • Mission tiers</title><meta name=viewport content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e5dfc7;background:radial-gradient(ellipse at 50% 0,#22312b,transparent 70%),#090e0e;font:15px 'Segoe UI',sans-serif;min-height:100vh}
+main{width:min(1200px,94%);margin:auto;padding:28px 0}
+header,footer,.tools,.brand,.bar{display:flex;align-items:center;gap:12px}header,.bar,footer{justify-content:space-between;flex-wrap:wrap}
+.brand,.bar,footer,button{font: bold 12px Consolas,monospace;text-transform:uppercase;letter-spacing:1.6px;color:#c7af78}
+.brand:after{content:'';background:#847548;height:1px;width:50px}
+h1{font:normal clamp(32px,4vw,54px)/1 Impact,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:2px;margin:6px 0 12px;text-shadow:0 3px 4px #000}
+button{border:1px solid #6c6d55;background:#131c19;padding:10px 15px;cursor:pointer}button:enabled:hover,button:focus-visible{border-color:#e6c27b;color:#fff4ce}button:disabled{opacity:.42;cursor:default}
+#tiers{border:1px solid #80734c;box-shadow:0 8px 26px #0006;padding:4px;background:#090e0c}
+.row{display:flex;gap:6px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 9%,#0a1110),transparent 46%),repeating-linear-gradient(0deg,#121a18 0 2px,#111816 2px 4px);position:relative}
+.row+.row{margin-top:4px}.rank{color:var(--c);display:grid;place-items:center;position:relative;font:42px Impact,sans-serif;width:8%;min-width:52px;background:linear-gradient(90deg,#0002,transparent),color-mix(in srgb,var(--c) 23%,#101312);border:1px solid color-mix(in srgb,var(--c) 55%,#111);text-shadow:0 2px 4px #000}
+.rank:after,.rank:before{content:'◆';position:absolute;left:5px;top:3px;font-size:7px;opacity:.7}.rank:after{inset:auto 5px 3px auto}
+.zone{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:5px 5px 5px 0;align-content:center;min-height:clamp(74px,7vw,96px)}
+.card{position:relative;overflow:hidden;padding:0;height:clamp(68px,6.6vw,86px);border:1px solid #726e54;background:#0b100e;cursor:grab;color:#faf0d5;font:600 14px/1.05 'Segoe UI',sans-serif;text-transform:none;text-align:left;letter-spacing:.1px;box-shadow:0 2px 5px #0009}
+.card img{object-fit:cover;height:100%;width:100%;display:block;transition:.2s}
+.card span{position:absolute;inset:auto 0 0;padding:24px 8px 7px;background:linear-gradient(transparent,#030706eb 73%);text-shadow:0 1px 3px #000}
+.card:hover img{transform:scale(1.06)}.card.selected{outline:2px solid #f3cb78;outline-offset:0}.row.over{box-shadow:inset 0 0 0 2px #d9b469;background:#303523}.card.before{border-left:4px solid #ffda7f}
+.bar{margin:22px 0 9px}.bar:after{content:'';flex:1;height:1px;background:#766744}
+#pool{border:1px solid #414b3c;background:#0e1513;padding:4px}#pool .zone{padding:3px}
+.zone:empty:after{content:'+';font:22px monospace;color:#687266;text-align:center;padding:12px;border:1px dashed #465045}
+footer{color:#97aa95;letter-spacing:.5px;margin:15px 0;font-weight:normal;text-transform:none}
+@media(max-width:850px){.zone{grid-template-columns:repeat(4,minmax(0,1fr))}.card{font-size:12px}header{margin-bottom:10px}}
+@media(max-width:530px){.zone{grid-template-columns:repeat(2,minmax(0,1fr))}.rank{font-size:30px}.tools button{padding:6px 12px}main{padding-top:12px}}
+#publish{background:#d1b476;color:#101610;border-color:#ecd096}#publish:hover{background:#edd396;color:#121811}
+#restore{font:inherit;letter-spacing:inherit;text-transform:none;padding:4px 8px}
+dialog{padding:0;border:1px solid #aa905c;background:#111917;color:#e5dfc7;width:min(760px,92vw);max-height:92dvh;box-shadow:0 15px 85px #000b}
+dialog::backdrop{background:#030908ce;backdrop-filter:blur(5px)}
+dialog img{width:100%;display:block;max-height:54dvh;object-fit:contain;background:#080e0c}
+#close{position:absolute;right:10px;top:10px;padding:3px 10px;font:24px Arial;background:#070e0ce0}
+.detail{padding:18px 22px 22px;border-top:1px solid #a48b56}
+h2{font:normal clamp(25px,4vw,36px) Impact,sans-serif;text-transform:uppercase;letter-spacing:1px;margin:6px 0}
+#brief{line-height:1.55;color:#c4cbbd;margin:8px 0}
+#choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#choices button{color:var(--ink);border-color:var(--ink);min-width:40px;padding:9px}
+#choices button[aria-pressed=true],#choices button:hover{background:var(--ink);color:#0a1110}
+@media(max-width:600px){#choices{gap:4px}#choices button{min-width:30px;padding:7px}.detail{padding:12px}}
+</style>
+<main><header><div><div class=brand><svg width="74" height="28" viewBox="0 0 80 30" fill="#c7af78"><path id="wing" d="M33 8L0 2l6 7 26 3zm-2 6L8 11l6 6 18 1zm2 6L16 19l7 5 12-1z"/><use href="#wing" transform="translate(80 0) scale(-1 1)"/><path d="M40 1l8 6-1 10-4 3v6h-6v-6l-4-3-1-10z"/><path fill="#141b17" d="M34 10l5 2-1 3-3-1zm12 0l-5 2 1 3 3-1zM40 15l2 4h-4z"/></svg>ARACT &nbsp; / &nbsp; Tertium</div><h1>Mission tiers</h1></div><div class=tools><button id=undo>↶ Undo</button><button id=publish>Save rankings</button></div></header>
+<div id=tiers></div><div class=bar id=count></div><div id=pool></div>
+<footer><span id=hint aria-live=polite>Drag to rank · Click to inspect.</span><span id=saved>Saved on this device</span><button id=restore hidden>Restore shared rankings</button></footer></main>
+<dialog id=preview aria-labelledby=title><article>
+<button id=close aria-label="Close preview">×</button>
+<img id=hero alt="">
+<div class=detail><div class=brand id=type></div><h2 id=title></h2>
+<p id=brief></p><div class=bar>Assign tier</div><div id=choices></div></div>
+</article></dialog>
+<script>
+const files=["Rolling_Steel", "Archivum_Sycorax", "The_Orthus_Offensive", "Vigil_Station_Oblivium", "Chasm_Logistratum", "Mercantile_HL-70-04", "Smelter_Complex_HL-17-36", "Relay_Station_TRS-150", "Power_Matrix_HL-17-36", "Refinery_Delta-17", "Enclavum_Baross", "Silo_Cluster_18-66a", "Excise_Vault_Spireside-13", "Clandestium_Gloriana", "Dark_Communion", "Ascension_Riser_31", "Warren_6-19", "Consignment_Yard_HL-17-36", "Hab_Dreyko", "Magistrati_Oubliette_TM8-707", "Comms-Plex_1542f", "Chasm_Station_HL-16-11", "No_Man's_Land", "Spillway"]
+const names=["Rolling Steel", "Archivum Sycorax", "The Orthus Offensive", "Vigil Station Oblivium", "Chasm Logistratum", "Mercantile HL-70-04", "Smelter Complex HL-17-36", "Relay Station TRS-150", "Power Matrix HL-17-36", "Refinery Delta-17", "Enclavum Baross", "Silo Cluster 18-66/a", "Excise Vault Spireside-13", "Clandestium Gloriana", "Dark Communion", "Ascension Riser 31", "Warren 6-19", "Consignment Yard HL-17-36", "Hab Dreyko", "Magistrati Oubliette TM8-707", "Comms-Plex 154/2f", "Chasm Station HL-16-11", "No Man's Land", "Spillway"]
+function art(i){return '<img alt="" draggable="false" src="assets/maps/'+files[i]+'.png">'}
+const $=id=>document.getElementById(id),key='aract.tiers.board1',labels='SABCDF?',colors=['#fa8876','#f4ac6c','#e7d57a','#9bc889','#88b7d2','#bc97cd'],initial=[[],[],[],[],[],[],[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]],images=names.map((_,i)=>art(i))
+let rows=structuredClone(initial),picked=null,historyStack=[],dragging=false
+const types=["Operations", "Espionage", "Assassination", "Espionage", "Raid", "Raid", "Repair", "Disruption", "Repair", "Disruption", "Strike", "Strike", "Investigation", "Repair", "Investigation", "Strike", "Disruption", "Raid", "Investigation", "Assassination", "Espionage", "Assassination", "Operations", "Assassination"]
+const briefings={"Rolling_Steel": "Freight Train RTX-590 has been hijacked. Wyrmwood agents report that the traitors have loaded it with explosives. Stop that train before it hits the transit station!", "Archivum_Sycorax": "Access the Deep Archives in Archivum Sycorax and find us some intel. ", "The_Orthus_Offensive": "Wolfer's top Lieutenants, the Karnak twins, have been spotted in the Torrent. Time to take the fight to them. Bring back their heads.", "Vigil_Station_Oblivium": "Upload some inaccurate recon data to the heretics' cogitator array down in the Torrent.", "Chasm_Logistratum": "It's time to replenish our special issue ammo reserves. It begins at Chasm Station Logistratum.", "Mercantile_HL-70-04": "The Moebians are running stimms out of the Carnival District. Recover samples we can analyse for traces of the Blight.", "Smelter_Complex_HL-17-36": "The primary smelter's been disabled at Manufactorum HL-17-36. Get it operating, whatever it takes.", "Relay_Station_TRS-150": "Heretics have seized a Comms-Plex up in one of the spires and are using it to broadcast propaganda. Shut it down.", "Power_Matrix_HL-17-36": "HL-17-36 is heading towards a power systems failure. Access the operations array and use cryonic rods to flush the system.", "Refinery_Delta-17": "The Heretics are brewing a pathogen in one of the Hourglass' fuel refineries. Get access to said refinery and destroy the pathogen.", "Enclavum_Baross": "You're headed for Enclavum Baross up in Throneside to get its Aegis Station back in our hands.", "Silo_Cluster_18-66a": "The heretics are poisoning Tertium's water. Get into the silo and restore a clean water supply.", "Excise_Vault_Spireside-13": "You're off to Sector Periferus to crack an Excise Vault, and get a sample of the heretics' latest contagion.", "Clandestium_Gloriana": "Delve into the frozen heart of the Clandestium Gloriana and uncover the forgotten secret buried within.", "Dark_Communion": "The distribution of Blighted Stimms must be stopped. Wyrmwood reports indicate activity in the vicinity of the Cathedrum of Messelina Vengeant. Get down there and investigate.", "Ascension_Riser_31": "The Heretics are transferring a consignment of Prismata Crystals to their allies in the Hive. You're to intercept and seize that shipment.", "Warren_6-19": "Head into the back alleys of the Carnival. Wyrmwood agents report increased traitor activity and a worrying rise in Stimm use. Find out what you can and destroy any facilities you uncover.", "Consignment_Yard_HL-17-36": "Heretics have a supply train out at HL-17-36. We want it. Secure the Consignment Yard and signal for reinforcements.", "Hab_Dreyko": "A new form of the Blight has hit Transit Hub HL-16-11 hard. Scan the plague residue and maybe we'll get lucky.", "Magistrati_Oubliette_TM8-707": "The Kill Target's in the Torrent's Enforcer Station. Navigate the sewers, reach the streets and take them out.", "Comms-Plex_1542f": "Use the data-interrogator to access the Archivum Vox Array to send a warzone status report out-system.", "Chasm_Station_HL-16-11": "A warlord is arriving by train. Make your way into Chasm Terminus, and execute the heretic.", "No_Man's_Land": "Escort Knight Commander Dragor to the Admonition hideout.", "Spillway": "The Traitorous Sixth have invaded Water Cartel territory. Assist them in clearing them out and see if you can find out what they're up to."}
+const preview=$('preview'),repo='A-R-A-C-T/darktide-tierlist'
+const local=location.protocol==='file:'
+let revision=0,base=initial,connected=false,stored=true
+function valid(r){
+ return Array.isArray(r)&&r.length===7&&r.every(Array.isArray)&&r.flat().length===files.length&&files.every((_,i)=>r.flat().includes(i))
+}
+function equal(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+try{
+ const draft=JSON.parse(localStorage.getItem(key))
+ if(valid(draft)) rows=draft
+ else if(valid(draft?.rows)){rows=draft.rows; revision=draft.revision; base=draft.base}
+}catch{}
+function zoom(button,reverse=false){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const from=button.getBoundingClientRect(),to=preview.getBoundingClientRect()
+ const x=from.left+from.width/2-to.left-to.width/2,y=from.top+from.height/2-to.top-to.height/2
+ return preview.animate([{transform:'translate('+x+'px,'+y+'px) scale('+(from.width/to.width)+')',opacity:.25},{transform:'none',opacity:1}],{duration:reverse?145:215,easing:'ease-out',direction:reverse?'reverse':'normal'})
+}
+let origin
+function dismiss(){
+ const a=zoom(origin,true)
+ if(a)a.onfinish=()=>preview.close()
+ else preview.close()
+}
+preview.onclick=e=>{if(e.target===preview)dismiss()}
+preview.oncancel=e=>{e.preventDefault();dismiss()}
+$('close').onclick=dismiss
+function inspect(id,button){
+ origin=button
+ $('hero').src=button.querySelector('img').src
+ $('title').textContent=names[id]
+ $('type').textContent=types[id]
+ $('brief').textContent=briefings[files[id]]||''
+ $('brief').hidden=!$('brief').textContent
+ $('choices').replaceChildren()
+ rows.forEach((r,i)=>{
+  const b=document.createElement('button')
+  b.textContent=i===6?'Unranked':labels[i]
+  b.style.setProperty('--ink',colors[i]||'#b7bda9')
+  b.setAttribute('aria-pressed',r.includes(id))
+  b.onclick=()=>{
+   preview.close()
+   if(!r.includes(id)){picked=id;move(i,null)}
+   document.querySelector('[data-id="'+id+'"]').focus({preventScroll:true})
+  }
+  $('choices').append(b)
+ })
+ preview.showModal()
+ zoom(button)
+}
+function draw(){
+picked=null;dragging=false;$('undo').disabled=!historyStack.length;$('count').textContent='Unranked  /  '+rows[6].length
+$('tiers').innerHTML='';$('pool').innerHTML=''
+rows.forEach((items,i)=>{
+let row=document.createElement('div')
+row.className='row';row.style.setProperty('--c',colors[i]||'#888')
+row.innerHTML=(i<6?'<div class="rank">'+labels[i]+'</div>':'')+'<div class="zone"></div>'
+let zone=row.lastChild
+items.forEach(id=>{
+let b=document.createElement('button');b.className='card';b.draggable=true;b.dataset.id=id;b.innerHTML=images[id]+'<span>'+names[id]+'</span>'
+b.ondragstart=e=>{dragging=true;e.dataTransfer.setData('text/plain',id);choose(id)}
+b.ondragend=()=>{dragging=false;choose(null);clear()}
+zone.append(b)})
+function target(e){let b=e.target.closest('.card');return b?+b.dataset.id:null}
+row.onclick=e=>{const b=e.target.closest(".card");if(b&&!dragging)inspect(+b.dataset.id,b)}
+row.ondragover=e=>{if(!dragging)return;e.preventDefault();clear();row.classList.add('over');e.target.closest('.card')?.classList.add('before')}
+row.ondrop=e=>{e.preventDefault();if(dragging)move(i,target(e))}
+$(i<6?'tiers':'pool').append(row)})
+$('hint').textContent='Drag to rank · Click to inspect.'}
+function clear(){document.querySelectorAll('.over,.before').forEach(el=>el.classList.remove('before','over'))}
+function choose(id){picked=id;document.querySelectorAll('.card').forEach(b=>b.classList.toggle('selected',+b.dataset.id===id));$('hint').textContent=id===null?'Drag to rank · Click to inspect.':names[id]+' • Choose a tier or a card to insert before.'}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify({rows,revision,base}))}catch{stored=false}
+ draw()
+ status()
+}
+function move(i,id){if(id===picked){draw();return}historyStack.push(structuredClone(rows));rows=rows.map(r=>r.filter(v=>v!==picked));rows[i].splice(id===null?rows[i].length:rows[i].indexOf(id),0,picked);save()}
+$('undo').onclick=()=>{rows=historyStack.pop();save()}
+function status(){
+ $('saved').textContent=!stored?'Session only':!connected?'Local draft':equal(rows,base)?'Shared ranking · v'+revision:'Changes saved locally'
+ $('restore').hidden=!connected
+}
+async function sync(force=false){
+ if(local)return
+ try{
+  const result=await fetch('https://api.github.com/repos/'+repo+'/contents/rankings.json?ref=main',{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}})
+  if(!result.ok)throw Error()
+  const remote=await result.json()
+  if(!valid(remote.rows)||!Number.isSafeInteger(remote.revision))throw Error()
+  connected=true
+  if(!equal(rows,base)&&!equal(rows,remote.rows)){
+   if(!force){
+    status()
+    if(revision!==remote.revision)$('saved').textContent='Newer rankings available · local draft kept'
+    return
+   }
+   if(!confirm('Replace your local changes with the shared rankings?'))return
+  }
+  base=remote.rows;rows=structuredClone(base);revision=remote.revision;historyStack=[];save()
+ }catch{connected=false;status();$('saved').textContent='Shared rankings unavailable · local draft kept'}
+}
+$('restore').onclick=()=>sync(true)
+$('publish').onclick=()=>{
+ if(!connected){
+  save()
+  $('saved').textContent=local?'Saved locally · GitHub sharing is not live yet':'Saved locally · retrying GitHub'
+  if(!local)sync()
+  return
+ }
+ if(equal(base,rows)){$('saved').textContent='No changes to share';return}
+ const url=new URL('https://github.com/'+repo+'/issues/new')
+ url.searchParams.set('title','Save Tertium rankings')
+ url.searchParams.set('body',JSON.stringify({revision,rows}))
+ window.open(url,'_blank','noopener,noreferrer')
+ $('saved').textContent='Submit the public GitHub issue to confirm. Refresh after it closes.'
+}
+draw()
+status()
+sync()
+</script></html>

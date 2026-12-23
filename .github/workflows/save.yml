@@ -1,0 +1,18 @@
+name: Save Tertium rankings
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  save:
+    if: github.event.issue.title == 'Save Tertium rankings' && github.event.issue.user.id == 33392750
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 .github/save.py
+        env:
+          GH_TOKEN: ${{ github.token }}
