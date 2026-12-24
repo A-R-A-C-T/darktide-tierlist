@@ -7,7 +7,7 @@ permissions:
   issues: write
 jobs:
   save:
-    if: github.event.issue.title == 'Save Tertium rankings' && github.event.issue.user.id == 33392750
+    if: github.event.issue.title == 'Save Tertium rankings' && (github.event.issue.user.id == 33392750 || github.event.issue.user.id == 46680712)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

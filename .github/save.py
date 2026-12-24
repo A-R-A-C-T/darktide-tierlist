@@ -8,7 +8,7 @@ from urllib.error import HTTPError
 
 REPO = "A-R-A-C-T/darktide-tierlist"
 # GitHub account IDs remain stable across username changes.
-EDITORS = {33392750}  # A-R-A-C-T
+EDITORS = {33392750, 46680712}  # A-R-A-C-T, Wimzie
 
 
 def api(path, method="GET", data=None):
